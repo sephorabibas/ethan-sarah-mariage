@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mariage d'Ethan & Sarah</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(135deg, #ffeef5, #e6f6ff);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .card {
+      background: #ffffff;
+      max-width: 520px;
+      width: 100%;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+      padding: 32px 28px 26px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* décor fleuri pastel */
+    .card::before,
+    .card::after {
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle at center, #ffd6e8 0%, transparent 60%);
+      opacity: 0.7;
+      z-index: -1;
+    }
+
+    .card::before {
+      top: -60px;
+      left: -40px;
+    }
+
+    .card::after {
+      bottom: -60px;
+      right: -40px;
+      background: radial-gradient(circle at center, #d9f4e7 0%, transparent 60%);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 30px;
+      letter-spacing: 1px;
+      color: #5f4b8b;
+    }
+
+    .names {
+      font-size: 22px;
+      font-weight: 600;
+      color: #7d5a99;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: #b28aa8;
+      margin-bottom: 20px;
+    }
+
+    .date-time {
+      font-size: 16px;
+      font-weight: 600;
+      color: #444444;
+      margin-bottom: 8px;
+    }
+
+    .place {
+      font-size: 15px;
+      color: #555555;
+      margin-bottom: 18px;
+    }
+
+    p {
+      margin: 6px 0;
+      color: #666666;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .btn-waze {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ffc4d6, #a8e6cf);
+      color: #3f3f3f;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-waze:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+    }
+
+    .footer {
+      margin-top: 20px;
+      font-size: 12px;
+      color: #888888;
+    }
+
+    .guest-name {
+      margin-top: 18px;
+      font-size: 16px;
+      font-weight: 600;
+      color: #444444;
+    }
+
+    .guest-note {
+      font-size: 13px;
+      color: #777777;
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 24px 18px 20px;
+      }
+      h1 {
+        font-size: 24px;
+      }
+      .names {
+        font-size: 19px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="subtitle">Célébrons l'amour</div>
+    <div class="names">Ethan &amp; Sarah</div>
+    <h1>Invitation au mariage</h1>
+
+    <p class="date-time">
+      Le vendredi 15 janvier 2027
+      <br>
+      À 19h30
+    </p>
+
+    <p class="place">
+      Binyané HaOuma<br>
+      Jérusalem
+    </p>
+
+    <p>
+      C’est avec une immense joie que nous vous invitons à partager
+      ce moment unique entourés de notre famille et de nos amis.
+    </p>
+
+    <!-- BOUTON WAZE : remplace le lien par ton lien Waze -->
+    <a class="btn-waze"
+       href="https://waze.com/ul?ll=31.7857,35.2034&navigate=yes"
+       target="_blank" rel="noopener">
+      Ouvrir dans Waze
+    </a>
+
+    <!-- ZONE POUR LE NOM DE L'INVITÉ (à remplir plus tard via Excel) -->
+    <p class="guest-name">
+      Cher(e) <span id="guestName">[Nom de l'invité]</span>
+    </p>
+    <p class="guest-note">
+      Cette invitation est destinée à
+      <span id="guestDetail">[le couple / la famille / les enfants]</span>.
+    </p>
+
+    <p class="footer">
+      Merci de confirmer votre présence avant le 15 décembre 2026.<br>
+      Contact : +972‑5X‑XXX‑XXXX
+    </p>
+  </div>
+
+  <!--
+    FUTUR : LIEN AVEC EXCEL
+    --------------------------------
+    Tu pourras créer un fichier Excel avec des colonnes, par exemple :
+    Nom  | Détail
+    David Cohen | le couple
+    Famille Levi | la famille + enfants
+
+    Puis, soit :
+    - générer plusieurs fichiers HTML (un par invité) en utilisant un script
+      (Python, etc.) qui lit l’Excel et remplace [Nom de l'invité] et [le couple / ...],
+    - soit utiliser un outil no-code / un petit script JS côté serveur.
+
+    Pour l’instant, cette page affiche juste un modèle
+    que tu peux dupliquer et adapter.
+  -->
+</body>
+</html>
